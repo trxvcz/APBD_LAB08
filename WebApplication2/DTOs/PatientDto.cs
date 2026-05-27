@@ -1,0 +1,60 @@
+using WebApplication2.Models;
+
+namespace WebApplication2.DTOs;
+
+public class PatientDto
+{
+    public string Pesel{ get; set; }=string.Empty;
+    public string FirstName { get; set; }=string.Empty;
+    public string LastName { get; set; }=string.Empty;
+    public int Age { get; set; }
+    public string Sex { get; set; } =string.Empty;
+
+    public ICollection<AdmissionDto> Admissions { get; set; } = [];
+    public ICollection<BedAssigmentsDto> BedAssigmentsDtos { get; set; } = [];
+}
+
+public class AdmissionDto
+{
+    public int Id { get; set; }
+    public DateTime AdmissionDate { get; set; }
+    public DateTime? DischargeDate { get; set; }
+    public WardDto Ward { get; set; } = null!;
+}
+
+public class WardDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; } =string.Empty;
+    public string Description { get; set; } = string.Empty;
+}
+
+public class BedAssigmentsDto
+{
+    public int Id { get; set; }
+    public DateTime From { get; set; }
+    public DateTime? To { get; set; }
+    public BedDto Bed { get; set; }= null!;
+}
+
+public class BedDto
+{
+    public int Id { get; set; }
+    public BedTypeDto BedType { get; set; }= null!;
+    public RoomDto  Room { get; set; }= null!;
+    
+}
+
+public class RoomDto
+{
+    public string RoomId { get; set; }=string.Empty;
+    public bool HasTv{ get; set; }
+    public WardDto Ward { get; set; }= null!;
+}
+
+public class BedTypeDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; } =string.Empty;
+    public string Description { get; set; }=string.Empty;
+}
